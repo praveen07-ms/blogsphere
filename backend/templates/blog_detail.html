@@ -1,0 +1,105 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+
+            <!-- Blog Details -->
+            <div class="card shadow-sm border-0 mb-5">
+                <div class="card-body p-4 p-md-5">
+
+                    <span class="badge bg-primary mb-3">
+                        {{ post.category }}
+                    </span>
+
+                    <h1 class="fw-bold mb-3">
+                        {{ post.title }}
+                    </h1>
+
+                    <div class="text-muted mb-4">
+                        By <strong>{{ post.author.username }}</strong>
+                        |
+                        {{ post.created_at|date:"F d, Y" }}
+                    </div>
+
+                    {% if post.featured_image %}
+                        <img
+                            src="{{ post.featured_image.url }}"
+                            class="img-fluid rounded mb-4"
+                            alt="{{ post.title }}"
+                        >
+                    {% endif %}
+
+                    <div class="blog-content">
+                        {{ post.content|linebreaks }}
+                    </div>
+
+                    <hr class="my-4">
+
+                    <a href="/" class="btn btn-outline-primary">
+                        Back to Home
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- Comments Section -->
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+
+                    <h3 class="fw-bold mb-4">
+                        Comments
+                        <span class="badge bg-primary" id="comment-count">0</span>
+                    </h3>
+
+                    <!-- Comment Form -->
+                    <form id="commentForm" class="mb-4">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Write a comment
+                            </label>
+
+                            <textarea
+                                id="commentContent"
+                                class="form-control"
+                                rows="4"
+                                placeholder="Share your thoughts..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                        >
+                            Post Comment
+                        </button>
+
+                        <p id="commentMessage" class="mt-3"></p>
+
+                    </form>
+
+                    <hr>
+
+                    <!-- Comments Display -->
+                    <div
+                        id="comments-container"
+                        data-post-id="{{ post.id }}"
+                    >
+                        Loading comments...
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

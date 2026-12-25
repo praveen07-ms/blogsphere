@@ -1,0 +1,45 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home | BlogSphere{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+    <div class="container text-center">
+        <span class="hero-label">WELCOME TO BLOGSPHERE</span>
+
+        <h1>
+            Your Ideas.<br>
+            Your Stories.<br>
+            <span>Your Community.</span>
+        </h1>
+
+        <p class="hero-description">
+            Discover inspiring stories, share your knowledge,
+            and connect with writers around the world.
+        </p>
+
+        <a href="#blogs" class="btn btn-primary btn-lg rounded-pill px-5">
+            Explore Blogs
+        </a>
+    </div>
+</section>
+
+<section class="container py-5" id="blogs">
+    <div class="text-center mb-5">
+        <span class="section-label">DISCOVER</span>
+        <h2 class="fw-bold">Explore Latest Stories</h2>
+        <p class="text-muted">
+            Read ideas, experiences and knowledge from our community.
+        </p>
+    </div>
+
+    <div class="row g-4" id="blog-container">
+        <div class="col-12 text-center">
+            <p>Loading blog posts...</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

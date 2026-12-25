@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>My Dashboard</h2>
+            <p>Manage your blog posts here.</p>
+        </div>
+
+        <button class="btn btn-primary" data-bs-toggle="modal"
+                data-bs-target="#createPostModal">
+            + Create New Post
+        </button>
+    </div>
+
+    <h4 class="mb-3">My Posts</h4>
+
+    <div id="my-posts-container" class="row g-4">
+        <p>Loading your posts...</p>
+    </div>
+
+</div>
+
+{% endblock %}
